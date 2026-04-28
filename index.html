@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Application — Information Security Analyst | Finastra India</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy:       #050d1a;
+    --navy-mid:   #091428;
+    --navy-card:  #0c1c35;
+    --purple:     #7b2fbf;
+    --purple-lt:  #9d50e0;
+    --teal:       #00c8c8;
+    --teal-dim:   #009898;
+    --gold:       #f5c842;
+    --text:       #e8eef8;
+    --muted:      #7a8fad;
+    --border:     rgba(0,200,200,.13);
+    --glow-p:     rgba(123,47,191,.35);
+    --glow-t:     rgba(0,200,200,.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    pointer-events: none;
+  }
+
+  /* ── CIRCUIT BG ── */
+  .circuit-bg {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .circuit-bg svg { width: 100%; height: 100%; opacity: .05; }
+
+  /* ── GRADIENT ORBS ── */
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(120px);
+    pointer-events: none; z-index: 0;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 500px; height: 500px; background: var(--glow-p); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; background: var(--glow-t); bottom: 0; left: -80px; animation-delay: -7s; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(245,200,66,.08); top: 50%; left: 40%; animation-delay: -13s; }
+
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(40px,30px) scale(1.1); }
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a1628 0%, #11203d 50%, #0e1a30 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    padding: 48px 52px 44px;
+    position: relative; overflow: hidden;
+    animation: fadeUp .8s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple), var(--teal), transparent);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px; margin-bottom: 32px;
+  }
+  .logo-block {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-block img {
+    height: 40px; filter: brightness(1.1);
+  }
+  .logo-fallback {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem; letter-spacing: -.5px;
+    background: linear-gradient(90deg, #fff 30%, var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .date-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem; color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 14px;
+    background: rgba(0,200,200,.04);
+  }
+  .role-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400; line-height: 1.2;
+    background: linear-gradient(90deg, #fff 0%, var(--teal) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .role-block .subtitle {
+    font-size: .85rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .meta-pills {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+  }
+  .pill {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 30px;
+    font-size: .78rem; font-family: 'JetBrains Mono', monospace; font-weight: 500;
+    border: 1px solid; letter-spacing: .03em;
+  }
+  .pill-purple { border-color: var(--purple); color: var(--purple-lt); background: rgba(123,47,191,.1); }
+  .pill-teal   { border-color: var(--teal-dim); color: var(--teal); background: rgba(0,200,200,.07); }
+  .pill-gold   { border-color: var(--gold); color: var(--gold); background: rgba(245,200,66,.07); }
+  .pill svg    { width: 12px; height: 12px; flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  .body-card {
+    background: linear-gradient(180deg, #0c1c35 0%, #091428 100%);
+    border: 1px solid var(--border); border-top: none;
+    padding: 52px 52px;
+    animation: fadeUp .9s .15s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .section { margin-bottom: 44px; }
+  .section:last-of-type { margin-bottom: 0; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .18em;
+    color: var(--teal); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--teal-dim), transparent);
+  }
+
+  .greeting {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem; font-weight: 400;
+    color: #fff; margin-bottom: 18px;
+    font-style: italic;
+  }
+  .para {
+    color: #c4d3e8; font-size: .97rem;
+    line-height: 1.85; margin-bottom: 16px;
+  }
+  .para:last-child { margin-bottom: 0; }
+  .accent { color: var(--teal); font-weight: 600; }
+  .accent-p { color: var(--purple-lt); font-weight: 600; }
+
+  /* ── PILLARS ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px; margin-top: 8px;
+  }
+  .pillar {
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 20px;
+    position: relative; overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .pillar:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal-dim);
+    box-shadow: 0 8px 30px rgba(0,200,200,.12);
+  }
+  .pillar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--teal));
+  }
+  .pillar-icon {
+    font-size: 1.5rem; margin-bottom: 10px; display: block;
+  }
+  .pillar-title {
+    font-weight: 600; font-size: .92rem; color: #fff; margin-bottom: 6px;
+  }
+  .pillar-body {
+    font-size: .8rem; color: var(--muted); line-height: 1.6;
+  }
+
+  /* ── SKILL TAGS ── */
+  .skill-cloud {
+    display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px;
+  }
+  .tag {
+    padding: 5px 13px; border-radius: 6px; font-size: .76rem;
+    font-family: 'JetBrains Mono', monospace; font-weight: 500;
+    background: rgba(123,47,191,.15); border: 1px solid rgba(123,47,191,.3);
+    color: var(--purple-lt); transition: all .2s;
+  }
+  .tag:hover { background: rgba(123,47,191,.28); color: #fff; }
+  .tag.teal-tag {
+    background: rgba(0,200,200,.1); border-color: rgba(0,200,200,.25);
+    color: var(--teal);
+  }
+  .tag.teal-tag:hover { background: rgba(0,200,200,.2); }
+  .tag.gold-tag {
+    background: rgba(245,200,66,.08); border-color: rgba(245,200,66,.25);
+    color: var(--gold);
+  }
+
+  /* ── COMMITMENT BLOCK ── */
+  .commitment {
+    background: linear-gradient(135deg, rgba(123,47,191,.15) 0%, rgba(0,200,200,.08) 100%);
+    border: 1px solid rgba(123,47,191,.3);
+    border-radius: 16px; padding: 32px 36px;
+    position: relative; overflow: hidden;
+  }
+  .commitment::before {
+    content: '"';
+    position: absolute; top: -10px; left: 20px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 8rem; color: rgba(123,47,191,.15);
+    line-height: 1; pointer-events: none;
+  }
+  .commitment p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: #ddeaff; line-height: 1.7; position: relative; z-index: 1;
+  }
+
+  /* ── FOOTER CARD ── */
+  .footer-card {
+    background: #070f1f;
+    border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 20px 20px;
+    padding: 40px 52px;
+    animation: fadeUp 1s .3s cubic-bezier(.22,1,.36,1) both;
+  }
+  .signoff {
+    display: flex; flex-wrap: wrap; align-items: flex-start;
+    justify-content: space-between; gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .signoff-left .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.55rem; color: #fff; margin: 8px 0 2px;
+  }
+  .signoff-left .uni {
+    font-size: .8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+  }
+  .signoff-left .warm {
+    font-size: .92rem; color: var(--muted); margin-bottom: 4px;
+  }
+
+  .contact-links {
+    display: flex; flex-direction: column; gap: 9px; align-items: flex-end;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 9px;
+    color: var(--muted); text-decoration: none; font-size: .82rem;
+    font-family: 'JetBrains Mono', monospace;
+    transition: color .2s;
+  }
+  .contact-link:hover { color: var(--teal); }
+  .contact-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── CLOSING WISH ── */
+  .closing-wish {
+    text-align: center; padding: 16px 0 0;
+  }
+  .closing-wish p {
+    font-size: .78rem; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .05em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .closing-wish h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    font-weight: 400; line-height: 1.3;
+    background: linear-gradient(120deg, #fff 0%, var(--purple-lt) 40%, var(--teal) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowPulse {
+    from { filter: drop-shadow(0 0 8px rgba(0,200,200,.15)); }
+    to   { filter: drop-shadow(0 0 22px rgba(123,47,191,.35)); }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px; margin: 36px 0;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; color: #111; }
+    .orb, .circuit-bg, body::before { display: none; }
+    .wrapper { padding: 0; max-width: 100%; }
+  }
+
+  @media (max-width: 600px) {
+    .header, .body-card, .footer-card { padding: 32px 24px; }
+    .contact-links { align-items: flex-start; }
+    .signoff { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Visual Layers -->
+<div class="circuit-bg">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#00c8c8" stroke-width=".5" fill="none">
+      <!-- Horizontal traces -->
+      <line x1="0" y1="120" x2="300" y2="120"/><circle cx="300" cy="120" r="3" fill="#00c8c8"/>
+      <line x1="300" y1="120" x2="300" y2="260"/><line x1="300" y1="260" x2="600" y2="260"/>
+      <circle cx="600" cy="260" r="3" fill="#00c8c8"/>
+      <line x1="600" y1="260" x2="600" y2="180"/><line x1="600" y1="180" x2="900" y2="180"/>
+      <circle cx="900" cy="180" r="3" fill="#00c8c8"/>
+      <line x1="900" y1="180" x2="900" y2="400"/><line x1="900" y1="400" x2="1200" y2="400"/>
+      <line x1="0" y1="520" x2="200" y2="520"/><circle cx="200" cy="520" r="3" fill="#7b2fbf"/>
+      <line x1="200" y1="520" x2="200" y2="640"/><line x1="200" y1="640" x2="500" y2="640"/>
+      <circle cx="500" cy="640" r="3" fill="#7b2fbf"/>
+      <line x1="500" y1="640" x2="500" y2="540"/><line x1="500" y1="540" x2="780" y2="540"/>
+      <circle cx="780" cy="540" r="3" fill="#7b2fbf"/>
+      <line x1="780" y1="540" x2="780" y2="700"/><line x1="780" y1="700" x2="1200" y2="700"/>
+      <!-- Nodes -->
+      <rect x="380" y="100" width="16" height="16" rx="2" stroke="#00c8c8"/>
+      <rect x="710" y="240" width="16" height="16" rx="2" stroke="#7b2fbf"/>
+      <rect x="1020" y="360" width="16" height="16" rx="2" stroke="#00c8c8"/>
+      <rect x="100" y="500" width="16" height="16" rx="2" stroke="#7b2fbf"/>
+      <rect x="640" y="520" width="16" height="16" rx="2" stroke="#00c8c8"/>
+      <!-- Lock symbol in centre -->
+      <rect x="572" y="370" width="56" height="44" rx="5" stroke="#7b2fbf" stroke-width="1.5"/>
+      <path d="M584,370 v-12 a16,16 0 0,1 32,0 v12" stroke="#7b2fbf" stroke-width="1.5"/>
+      <circle cx="600" cy="394" r="5" fill="#7b2fbf" opacity=".5"/>
+    </g>
+  </svg>
+</div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="wrapper">
+
+  <!-- ════ HEADER ════ -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-block">
+        <img
+          src="https://www.finastra.com/themes/custom/kinetic/logo-white.svg"
+          alt="Finastra"
+          onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';"
+        />
+        <span id="logo-text" class="logo-fallback" style="display:none">Finastra</span>
+      </div>
+      <div class="date-badge">27 April 2026</div>
+    </div>
+
+    <div class="role-block">
+      <h1>Information Security Analyst<br/>Cloud Security</h1>
+      <div class="subtitle">Application Letter &nbsp;·&nbsp; Finastra India &nbsp;·&nbsp; Fintech / Product</div>
+    </div>
+
+    <div class="meta-pills">
+      <span class="pill pill-teal">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="12" height="8" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>
+        Open Finance Security
+      </span>
+      <span class="pill pill-purple">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2l4 4-4 4-4-4 4-4z"/><path d="M4 10l-2 2 2 2 2-2-2-2z"/><path d="M12 10l-2 2 2 2 2-2-2-2z"/></svg>
+        Cloud Platform Security
+      </span>
+      <span class="pill pill-gold">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v4l2 2"/></svg>
+        ISO 27001 · SWIFT · Compliance
+      </span>
+    </div>
+  </div>
+
+  <!-- ════ BODY ════ -->
+  <div class="body-card">
+
+    <!-- Salutation -->
+    <div class="section">
+      <div class="section-label">Salutation</div>
+      <p class="greeting">Dear Hiring Team, Finastra India,</p>
+      <p class="para">
+        I am writing to express my sincere interest in the <span class="accent">Information Security Analyst / Cloud Security</span> role at Finastra India. As a final-year Computer Science student at <span class="accent-p">MIT-ADT University</span>, I have actively shaped my academic and project portfolio around exactly the disciplines that make Finastra's security posture mission-critical — open finance protocol security, cloud-native threat modelling, and regulatory compliance frameworks.
+      </p>
+    </div>
+
+    <!-- Why Finastra -->
+    <div class="section">
+      <div class="section-label">Why Finastra</div>
+      <p class="para">
+        Finastra's vision of <span class="accent">democratising finance for good</span> is not a tagline — it is an architectural challenge. Connecting 8,500+ financial institutions across 130 countries on a shared open-banking fabric means every API endpoint, every cloud workload, and every SWIFT message is a potential attack surface. The fact that Finastra has chosen to tackle that surface area with <span class="accent-p">FusionFabric.cloud</span> and a zero-trust-minded platform philosophy makes it the most intellectually honest place I can imagine growing as a security professional.
+      </p>
+      <p class="para">
+        I am particularly drawn to Finastra's India engineering hub in Pune — a centre of genuine product ownership, not just services delivery — and to the organisation's commitment to ISO 27001 and SWIFT CSP compliance as first-class engineering requirements rather than afterthoughts.
+      </p>
+    </div>
+
+    <!-- What I Bring -->
+    <div class="section">
+      <div class="section-label">What I Bring — Four Pillars</div>
+      <div class="pillars">
+
+        <div class="pillar">
+          <span class="pillar-icon">🔐</span>
+          <div class="pillar-title">Application & Cloud Security</div>
+          <div class="pillar-body">Hands-on with OWASP Top-10 audits, penetration testing labs, and designing IAM policies on AWS/GCP. Comfortable reasoning about threat models for RESTful open-banking APIs.</div>
+        </div>
+
+        <div class="pillar">
+          <span class="pillar-icon">📜</span>
+          <div class="pillar-title">Compliance & Governance</div>
+          <div class="pillar-body">Studied ISO 27001 controls and the SWIFT Customer Security Programme end-to-end. Can map technical controls to business risk language for cross-functional stakeholder communication.</div>
+        </div>
+
+        <div class="pillar">
+          <span class="pillar-icon">☁️</span>
+          <div class="pillar-title">Cloud Platform Hardening</div>
+          <div class="pillar-body">Experience with container security (Docker/Kubernetes), CI/CD pipeline security gates, secrets management (HashiCorp Vault), and cloud posture management tooling.</div>
+        </div>
+
+        <div class="pillar">
+          <span class="pillar-icon">⚡</span>
+          <div class="pillar-title">Incident Response & SIEM</div>
+          <div class="pillar-body">Worked with Splunk-based log aggregation, built detection rules for anomalous API access patterns, and documented runbooks modelled on NIST SP 800-61 incident lifecycle.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Skill Tags -->
+    <div class="section">
+      <div class="section-label">Technical Arsenal</div>
+      <div class="skill-cloud">
+        <span class="tag teal-tag">ISO 27001</span>
+        <span class="tag teal-tag">SWIFT CSP</span>
+        <span class="tag teal-tag">OWASP API Security</span>
+        <span class="tag teal-tag">Zero Trust Architecture</span>
+        <span class="tag">AWS IAM / Security Hub</span>
+        <span class="tag">GCP Security Command Center</span>
+        <span class="tag">Kubernetes RBAC</span>
+        <span class="tag">HashiCorp Vault</span>
+        <span class="tag">Splunk / SIEM</span>
+        <span class="tag">Penetration Testing</span>
+        <span class="tag gold-tag">Open Finance APIs</span>
+        <span class="tag gold-tag">GDPR / PCI-DSS</span>
+        <span class="tag gold-tag">Python · Bash · Terraform</span>
+      </div>
+    </div>
+
+    <!-- Education & Projects Snippet -->
+    <div class="section">
+      <div class="section-label">Academic & Project Highlights</div>
+      <p class="para">
+        At <span class="accent-p">MIT-ADT University</span>, my final-year project involves designing a <span class="accent">secure, open-banking microservices gateway</span> with mutual-TLS, JWT validation, and automated SAST/DAST integration into CI/CD pipelines — a microcosm of the very challenges Finastra solves at planetary scale. Alongside that, I have completed coursework and self-directed labs in cloud security architecture, network forensics, and risk assessment methodologies.
+      </p>
+      <p class="para">
+        My <a href="https://github.com/shubhankargithub" style="color:var(--teal);text-decoration:none;" target="_blank">GitHub</a> and <a href="https://shubhankargithub.github.io/SHUBHANKAR/" style="color:var(--teal);text-decoration:none;" target="_blank">portfolio</a> document hands-on security tooling scripts, CTF write-ups, and cloud hardening playbooks — all publicly reviewable.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Commitment -->
+    <div class="section">
+      <div class="section-label">My Commitment</div>
+      <div class="commitment">
+        <p>
+          I do not just want to monitor dashboards — I want to architect the security thinking that lets Finastra's open-finance ecosystem scale without fear. I am committed to continuous learning, to collaborative security culture, and to defending the financial infrastructure that millions of people depend on every single day.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════ FOOTER ════ -->
+  <div class="footer-card">
+    <div class="signoff">
+      <div class="signoff-left">
+        <p class="warm">Warm regards,</p>
+        <p class="name">Shubhankar Chavan</p>
+        <p class="uni">MIT-ADT University &nbsp;·&nbsp; Computer Science Engineering</p>
+      </div>
+
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:shubhankarchavan01@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          shubhankarchavan01@gmail.com
+        </a>
+        <a class="contact-link" href="tel:+919657526862">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.4 19.79 19.79 0 01.99 2.82 2 2 0 012.98 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 96575 26862
+        </a>
+        <a class="contact-link" href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          Portfolio
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+          linkedin.com/in/shubhankarchavan
+        </a>
+        <a class="contact-link" href="https://github.com/shubhankargithub" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+          github.com/shubhankargithub
+        </a>
+        <a class="contact-link" href="http://g.co/kgs/Z9ug8w" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+          Google Profile
+        </a>
+      </div>
+    </div>
+
+    <!-- Closing wish -->
+    <div class="closing-wish">
+      <p>✦ A heartfelt wish ✦</p>
+      <h2>"Wishing Finastra continued success and leadership in democratising open finance for the world."</h2>
+    </div>
+
+    <!-- CTA bar -->
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px;">
+      <a href="mailto:india.careers@finastra.com?subject=Application%20%E2%80%94%20Information%20Security%20Analyst%20%7C%20Shubhankar%20Chavan&body=Dear%20Hiring%20Team%2C%0A%0APlease%20find%20my%20application%20attached.%0A%0ABest%20regards%2C%0AShubhankar%20Chavan"
+         style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff;font-weight:600;font-size:.85rem;text-decoration:none;font-family:'Outfit',sans-serif;transition:opacity .2s;"
+         onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        Email HR Directly
+      </a>
+      <a href="https://careers.finastra.com" target="_blank"
+         style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:8px;background:transparent;border:1px solid var(--teal);color:var(--teal);font-weight:600;font-size:.85rem;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;"
+         onmouseover="this.style.background='rgba(0,200,200,.1)'" onmouseout="this.style.background='transparent'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg>
+        Careers Portal
+      </a>
+      <a href="https://in.linkedin.com/jobs/finastra-pune-jobs" target="_blank"
+         style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--muted);font-weight:600;font-size:.85rem;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;"
+         onmouseover="this.style.borderColor='var(--purple-lt)';this.style.color='var(--purple-lt)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='var(--muted)'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        LinkedIn Jobs
+      </a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
